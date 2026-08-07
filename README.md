@@ -1,5 +1,10 @@
 # AutoFinanzas
 
+Aplicación web para la gestión de finanzas personales (ingresos, egresos y tipos de gasto).
+
+- 💰 **Moneda:** Peso chileno (CLP) a nivel global.
+- 📐 **Plan de construcción**: [docs/PLAN_DE_CONSTRUCCION.md](docs/PLAN_DE_CONSTRUCCION.md)
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
 
 ## Development server
@@ -53,6 +58,28 @@ ng e2e
 ```
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## Calidad de código
+
+El proyecto usa [ESLint](https://eslint.org/) con `angular-eslint` y [Prettier](https://prettier.io/) para mantener consistencia y calidad en el código.
+
+```bash
+# Linting
+pnpm lint
+
+# Formato (automático / check)
+pnpm format
+pnpm format:check
+
+# Tests unitarios (watch / una sola vez)
+pnpm test
+pnpm test:ci
+
+# Pipeline completo de calidad
+pnpm quality
+```
+
+Para contribuir, revisa la [guía de contribución](CONTRIBUTING.md).
 
 ## Additional Resources
 
