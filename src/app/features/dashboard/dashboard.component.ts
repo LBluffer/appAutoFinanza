@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
+import { ClpPipe } from '../../shared/pipes/clp.pipe';
 import { RouterLink } from '@angular/router';
 import { EgresosService } from '../../data/egresos.service';
 import { IngresosService } from '../../data/ingresos.service';
@@ -7,7 +7,7 @@ import { TiposGastoService } from '../../data/tipos-gasto.service';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [ClpPipe, RouterLink],
   template: `
     <header class="mb-6">
       <h1 class="text-2xl font-bold text-slate-900">Resumen de finanzas</h1>
@@ -21,14 +21,14 @@ import { TiposGastoService } from '../../data/tipos-gasto.service';
       >
         <h2 class="text-sm font-medium text-emerald-800">Total ingresos</h2>
         <p class="mt-1 text-2xl font-bold text-emerald-700">
-          {{ ingresosService.total() | currency: 'ARS' }}
+          {{ ingresosService.total() | clp }}
         </p>
       </article>
 
       <article class="rounded-2xl border border-red-200 bg-red-50 p-5" aria-label="Total de gastos">
         <h2 class="text-sm font-medium text-red-800">Total egresos</h2>
         <p class="mt-1 text-2xl font-bold text-red-700">
-          {{ egresosService.total() | currency: 'ARS' }}
+          {{ egresosService.total() | clp }}
         </p>
       </article>
 
@@ -38,7 +38,7 @@ import { TiposGastoService } from '../../data/tipos-gasto.service';
       >
         <h2 class="text-sm font-medium text-slate-600">Saldo</h2>
         <p class="mt-1 text-2xl font-bold text-slate-900">
-          {{ saldo() | currency: 'ARS' }}
+          {{ saldo() | clp }}
         </p>
       </article>
     </div>
@@ -68,7 +68,7 @@ import { TiposGastoService } from '../../data/tipos-gasto.service';
                 ></span>
                 {{ item.tipo.nombre }}
               </span>
-              <span class="font-medium text-slate-900">{{ item.total | currency: 'ARS' }}</span>
+              <span class="font-medium text-slate-900">{{ item.total | clp }}</span>
             </li>
           }
         </ul>

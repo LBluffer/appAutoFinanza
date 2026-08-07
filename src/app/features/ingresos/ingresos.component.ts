@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
+import { ClpPipe } from '../../shared/pipes/clp.pipe';
 import { FormField, FormRoot, form, min, required, minLength } from '@angular/forms/signals';
 import { IngresosService } from '../../data/ingresos.service';
 
@@ -19,7 +20,7 @@ function hoyIso(): string {
 
 @Component({
   selector: 'app-ingresos',
-  imports: [CurrencyPipe, DatePipe, FormField, FormRoot],
+  imports: [DatePipe, FormField, FormRoot, ClpPipe],
   template: `
     <header class="mb-6 flex items-end justify-between">
       <div>
@@ -28,7 +29,7 @@ function hoyIso(): string {
       </div>
       <p class="text-sm text-slate-600">
         Total:
-        <strong class="text-lg text-emerald-700">{{ servicio.total() | currency: 'ARS' }}</strong>
+        <strong class="text-lg text-emerald-700">{{ servicio.total() | clp }}</strong>
       </p>
     </header>
 
@@ -129,7 +130,7 @@ function hoyIso(): string {
                       {{ ingreso.fecha | date: 'dd/MM/yyyy' }}
                     </td>
                     <td class="py-2 pr-4 text-right text-emerald-700">
-                      {{ ingreso.monto | currency: 'ARS' }}
+                      {{ ingreso.monto | clp }}
                     </td>
                     <td class="py-2 text-right">
                       <button

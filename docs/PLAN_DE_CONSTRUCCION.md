@@ -36,6 +36,7 @@ Construir una SPA que permita al usuario:
 - **Framework:** Angular 22 (standalone components, sin NgModules).
 - **Estado:** signals (`signal`, `computed`, `linkedSignal`) y Signal Forms.
 - **Estilos:** TailwindCSS 4 (ya configurado con PostCSS).
+- **Moneda global:** Peso chileno (**CLP**), formateado mediante el pipe compartido `ClpPipe` en `shared/pipes` y usado de forma global en el proyecto.
 - **Tests:** Vitest (`ng test`), accesibilidad con reglas de `angular-eslint`.
 - **Calidad:** `pnpm lint`, `pnpm format`, `pnpm build`, CI en GitHub.
 - **Package manager:** pnpm.

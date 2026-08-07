@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
+import { ClpPipe } from '../../shared/pipes/clp.pipe';
 import { RouterLink } from '@angular/router';
 import { FormField, FormRoot, form, min, required, minLength } from '@angular/forms/signals';
 import { EgresosService } from '../../data/egresos.service';
@@ -22,7 +23,7 @@ function hoyIso(): string {
 
 @Component({
   selector: 'app-egresos',
-  imports: [CurrencyPipe, DatePipe, RouterLink, FormField, FormRoot],
+  imports: [DatePipe, RouterLink, FormField, FormRoot, ClpPipe],
   template: `
     <header class="mb-6 flex items-end justify-between flex-wrap gap-4">
       <div>
@@ -31,7 +32,7 @@ function hoyIso(): string {
       </div>
       <p class="flex items-center gap-2 text-sm text-slate-600">
         Total:
-        <strong class="text-lg text-red-700">{{ totalFiltrado() | currency: 'ARS' }}</strong>
+        <strong class="text-lg text-red-700">{{ totalFiltrado() | clp }}</strong>
       </p>
     </header>
 
@@ -177,7 +178,7 @@ function hoyIso(): string {
                       {{ egreso.fecha | date: 'dd/MM/yyyy' }}
                     </td>
                     <td class="py-2 pr-4 text-right text-red-700">
-                      {{ egreso.monto | currency: 'ARS' }}
+                      {{ egreso.monto | clp }}
                     </td>
                     <td class="py-2 text-right">
                       <button
