@@ -1,5 +1,9 @@
 # AutoFinanzas
 
+Aplicación web para la gestión de finanzas personales (ingresos, egresos y tipos de gasto).
+
+- 📐 **Plan de construcción**: [docs/PLAN_DE_CONSTRUCCION.md](docs/PLAN_DE_CONSTRUCCION.md)
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
 
 ## Development server
